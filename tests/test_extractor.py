@@ -190,7 +190,7 @@ class TestPaywallDetection:
         <body>
             <article>
                 <p>This is a full article with plenty of content.</p>
-                <p>No paywall here, just good information.</p>
+                <p>Free access to all the good information here.</p>
                 <p>Keep reading to learn more about the topic.</p>
             </article>
         </body>
