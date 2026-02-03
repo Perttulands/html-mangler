@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="56" fill="#0f172a"/>
+  <circle cx="60" cy="60" r="54" stroke="url(#grad)" stroke-width="2" fill="none"/>
+
+  <!-- HTML brackets mangled/broken -->
+  <g stroke="url(#grad)" stroke-width="5" stroke-linecap="round" fill="none">
+    <!-- Left bracket - broken -->
+    <path d="M35 40 L25 60"/>
+    <path d="M25 60 L35 80"/>
+
+    <!-- Right bracket - broken/offset -->
+    <path d="M85 42 L95 58"/>
+    <path d="M93 65 L83 82"/>
+
+    <!-- Slash through - extraction -->
+    <path d="M70 35 L50 85" stroke-width="4" opacity="0.7"/>
+  </g>
+
+  <!-- Extracted content indicator - clean lines -->
+  <g fill="url(#grad)">
+    <rect x="45" y="50" width="30" height="3" rx="1.5"/>
+    <rect x="50" y="58" width="20" height="3" rx="1.5"/>
+    <rect x="47" y="66" width="26" height="3" rx="1.5"/>
+  </g>
+</svg>
