@@ -468,11 +468,13 @@ class HTMLMangler:
                     elem.decompose()
 
         # Remove elements with ad-like classes/ids
-        for elem in soup.find_all(True):
+        for elem in list(soup.find_all(True)):
             if not isinstance(elem, Tag):
                 continue
-            classes = ' '.join(elem.get('class', []))
-            elem_id = elem.get('id', '')
+            if elem.attrs is None:
+                continue
+            classes = ' '.join(elem.get('class', []) or [])
+            elem_id = elem.get('id', '') or ''
             combined = f"{classes} {elem_id}"
             if self.AD_PATTERNS.search(combined):
                 elem.decompose()
@@ -515,11 +517,11 @@ class HTMLMangler:
         selectors = {
             'github.com': '.markdown-body',
             'medium.com': 'article section',
-            'substack.com': '.body.markup',
+            'substack.com': '.body.markup, .post',
             'twitter.com': '[data-testid="tweetText"]',
             'x.com': '[data-testid="tweetText"]',
-            'news.ycombinator.com': '.comment-tree, .fatitem',
-            'arxiv.org': '.ltx_page_content',
+            'news.ycombinator.com': '.fatitem, .comment-tree',
+            'arxiv.org': '.leftcolumn',
             'reddit.com': '[data-test-id="post-content"]',
             'old.reddit.com': '.expando .usertext-body',
             'stackoverflow.com': '.question, .answer',
